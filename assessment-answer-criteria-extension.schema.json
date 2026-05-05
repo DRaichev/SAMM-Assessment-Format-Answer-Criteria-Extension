@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/DRaichev/SAMM-Assessment-Format-Answer-Criteria-Extension/main/assessment-answer-criteria-extension.schema.json",
+  "title": "Assessment Answer Criteria Extension",
+  "description": "Schema for the Assessment Answer Criteria extension in SAMM assessment format. This extension stores quality criteria checkbox states for each assessment answer, preserving which individual quality criteria were checked or unchecked during evaluation.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "const": "Assessment Answer Criteria",
+      "description": "The name of the extension.",
+      "examples": [
+        "Assessment Answer Criteria"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "The version of the extension.",
+      "examples": [
+        "1.0.0"
+      ]
+    },
+    "answerCriteria": {
+      "type": "object",
+      "description": "An object mapping question element codes to their quality criteria checkbox states. Each key is a question code in the format 'BusinessFunction-Practice-Stream-Level' (e.g., G-SM-A-1).",
+      "additionalProperties": {
+        "type": "object",
+        "description": "A map of checkbox identifiers to their boolean states for a single answer.",
+        "additionalProperties": {
+          "type": "boolean"
+        },
+        "minProperties": 1
+      },
+      "minProperties": 1,
+      "examples": [
+        {
+          "G-SM-A-1": {
+            "checkbox_0": true,
+            "checkbox_1": false,
+            "checkbox_2": true
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "version",
+    "answerCriteria"
+  ],
+  "additionalProperties": false
+}

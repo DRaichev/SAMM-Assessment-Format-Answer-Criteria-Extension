@@ -1,0 +1,19 @@
+{
+  "name": "Assessment Answer Criteria",
+  "version": "1.0.0",
+  "answerCriteria": {
+    "G-SM-A-1": {
+      "checkbox_0": true,
+      "checkbox_1": false,
+      "checkbox_2": true
+    },
+    "G-SM-A-2": {
+      "checkbox_0": true,
+      "checkbox_1": true,
+      "checkbox_2": false
+    },
+    "D-TA-B-1": {
+      "checkbox_0": false
+    }
+  }
+}
